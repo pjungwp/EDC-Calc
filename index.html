@@ -49,28 +49,16 @@ button,select,label{cursor:pointer}
 .hidden{display:none!important}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
 
-header.wrap{padding-top:18px;padding-bottom:4px}
-.mast{display:flex;align-items:center;gap:16px}
-.lin{width:clamp(76px,14vw,104px);height:clamp(76px,14vw,104px);border-radius:50%;flex:none;border:3px solid #fff;box-shadow:0 8px 24px rgba(28,58,100,.28)}
-.mast .t{flex:1;min-width:0}
-.mast h1{margin:0;font-size:clamp(1.45rem,4.6vw,2.1rem);font-weight:800;color:var(--navy);line-height:1.1}
-.mast p{margin:4px 0 0;color:var(--teal);font-weight:700;font-size:clamp(.9rem,2.6vw,1.02rem)}
-.mast p span{display:block;color:var(--muted);font-weight:600;font-size:.84rem;margin-top:2px}
-.ibtn{width:44px;height:44px;border-radius:50%;flex:none;align-self:flex-start;border:1.5px solid var(--line-strong);background:#fff;display:grid;place-items:center;color:var(--navy)}
+/* header: the shared standard header (app-header.js) */
+app-header{padding-top:10px;--ah-ink:var(--navy);--ah-accent:var(--teal);--ah-line:var(--line-strong);--ah-button:var(--navy);--ah-panel:var(--paper);--ah-panel-ink:var(--ink)}
+.ibtn{width:44px;height:44px;border-radius:14px;flex:none;border:1.5px solid var(--line-strong);background:#fff;display:grid;place-items:center;color:var(--navy)}
 .ibtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 /* about */
-#about{border:0;border-radius:18px;padding:0;width:min(600px,calc(100vw - 20px));max-height:calc(100dvh - 24px);box-shadow:var(--shadow);color:var(--ink)}
-#about::backdrop{background:rgba(12,24,44,.5)}
-#about .in{padding:22px 22px 18px;position:relative;line-height:1.5;font-size:.93rem}
-#about h2{margin:0 0 2px;font-size:1.3rem;color:var(--teal)}
-#about h3{margin:18px 0 6px;font-size:.98rem;color:var(--teal)}
-#about p{margin:6px 0}
-#about a{color:var(--teal)}
-#about ol,#about ul{padding-left:20px;margin:6px 0}
-#about li{margin:4px 0}
-#about .who{display:flex;align-items:center;gap:14px;margin-top:12px}
-#about .photo{width:96px;height:96px;border-radius:50%;flex:none;border:3px solid var(--teal);object-fit:cover}
-#about .close{position:absolute;top:10px;right:12px;background:none;border:0;font-size:1.7rem;line-height:1;color:var(--muted)}
+.about h3{margin:18px 0 6px;font-size:.98rem;color:var(--teal)}
+.about p{margin:6px 0}
+.about a{color:var(--teal);overflow-wrap:anywhere}
+.about ol,.about ul{padding-left:20px;margin:6px 0}
+.about li{margin:4px 0}
 /* typed-or-calendar date field */
 .upd{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:120;background:var(--navy);color:#fff;border-radius:12px;padding:9px 10px 9px 16px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:.9rem;box-shadow:var(--shadow)}
 .upd span{white-space:nowrap}
@@ -107,7 +95,7 @@ header.wrap{padding-top:18px;padding-bottom:4px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;margin-top:16px;align-items:start}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
-.tabs button{border:0;background:transparent;padding:9px 4px;border-radius:9px;font-weight:700;font-size:.88rem;color:var(--muted);line-height:1.15}
+.tabs button{border:0;background:transparent;padding:9px 4px;border-radius:9px;font-weight:700;font-size:min(.88rem,4.4vw);color:var(--muted);line-height:1.15}
 .tabs button[aria-selected=true]{background:var(--navy);color:#fff}
 .pane{margin-top:14px;display:flex;flex-direction:column;gap:14px}
 .field{display:flex;flex-direction:column;gap:6px;font-size:.84rem;font-weight:700;color:var(--muted)}
@@ -163,7 +151,7 @@ header.wrap{padding-top:18px;padding-bottom:4px}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .fact{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .fact small{display:block;font-size:.76rem;color:var(--muted);font-weight:700}
-.fact b{font-size:1rem;font-weight:800}
+.fact b{font-size:min(1rem,5.6vw);font-weight:800}
 .verdict{margin-top:12px;border-radius:12px;padding:12px 14px;font-size:.9rem;border:1px solid var(--line)}
 .verdict.ok{background:var(--ok-bg);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
 .verdict.redate{background:var(--warn-bg);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
@@ -174,11 +162,11 @@ header.wrap{padding-top:18px;padding-bottom:4px}
 .warn{background:var(--warn-bg);color:var(--warn);font-weight:600;font-size:.84rem;border-radius:10px;padding:8px 12px}
 .sec-h{margin:18px 0 8px;font-size:1rem;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:8px}
 .ms{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.m{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-top:1px solid var(--line);font-size:.9rem}
+.m{display:grid;grid-template-columns:12px minmax(4.6rem,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-top:1px solid var(--line);font-size:.9rem}
 .m:first-child{border-top:0}
 .m i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .m small{display:block;color:var(--muted);font-size:.78rem}
-.m .d{text-align:right;font-weight:700;font-size:.86rem;white-space:nowrap}
+.m .d{text-align:right;font-weight:700;font-size:.86rem}
 .m.past{opacity:.5}
 .m.now{background:color-mix(in srgb,var(--teal) 9%,#fff)}
 .m.now .d::after{content:" · now";color:var(--teal)}
@@ -207,8 +195,6 @@ footer p{margin:4px 0}
 .look .sw{display:flex;flex:none}
 .look .sw i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.2);margin-left:-5px}
 .look .sw i:first-child{margin-left:0}
-.mast-btns{display:flex;gap:8px;flex:none;align-self:flex-start}
-@media (max-width:600px){ .mast-btns{flex-direction:column} }
 
 /* ================= app-skins adapter: map the shared --sk-* tokens onto this app =================
    Only applies while a skin is chosen (html[data-skin]); "App default" leaves everything above untouched.
@@ -220,12 +206,10 @@ footer p{margin:4px 0}
   --radius:var(--sk-radius); --shadow:var(--sk-shadow);
 }
 /* header and footer text sit on the background art, so they get panels */
-:root[data-skin] :is(.mast,footer.wrap){background:var(--sk-surface);border:1px solid var(--sk-line);border-radius:var(--sk-radius);box-shadow:var(--sk-shadow);-webkit-backdrop-filter:var(--sk-blur);backdrop-filter:var(--sk-blur)}
-:root[data-skin] .mast{padding:12px 14px}
+:root[data-skin] :is(app-header,footer.wrap){background:var(--sk-surface);border:1px solid var(--sk-line);border-radius:var(--sk-radius);box-shadow:var(--sk-shadow);-webkit-backdrop-filter:var(--sk-blur);backdrop-filter:var(--sk-blur)}
+:root[data-skin] app-header{margin-top:10px;padding-top:0;width:calc(100% - 32px);--ah-ink:var(--sk-ink);--ah-accent:var(--sk-accent-text);--ah-logo-bg:#fff;--ah-button:var(--sk-accent);--ah-button-ink:var(--sk-on-accent);--ah-panel:linear-gradient(var(--sk-surface),var(--sk-surface)),var(--sk-bg)}
 :root[data-skin] footer.wrap{padding-top:10px;padding-bottom:10px;color:var(--sk-sub);width:calc(100% - 32px)}
-:root[data-skin] .mast p{color:var(--sk-accent-text)}
 :root[data-skin] .sec-h{background:var(--sk-surface);border:1px solid var(--sk-line);border-radius:var(--sk-radius-sm);padding:6px 12px;color:var(--sk-accent-text);-webkit-backdrop-filter:var(--sk-blur);backdrop-filter:var(--sk-blur)}
-:root[data-skin] .lin{border-color:var(--sk-surface)}
 :root[data-skin] :is(.card,.res-empty,.ms,.fact){border-radius:var(--sk-radius);-webkit-backdrop-filter:var(--sk-blur);backdrop-filter:var(--sk-blur)}
 :root[data-skin] .card{box-shadow:var(--sk-shadow)}
 /* hard-coded white fields and buttons */
@@ -249,22 +233,61 @@ footer p{margin:4px 0}
 :root[data-skin] .hero :is(.tri,.bar){background:color-mix(in srgb,var(--sk-on-accent) 16%,transparent)}
 :root[data-skin] .hero .bar .tk{background:color-mix(in srgb,var(--sk-on-accent) 55%,transparent)}
 /* dialogs: solid, never see-through */
-:root[data-skin] :is(#about,#repDlg,#lookDlg){background:linear-gradient(var(--sk-surface),var(--sk-surface)),var(--sk-bg);color:var(--sk-ink);border-radius:var(--sk-radius)}
-:root[data-skin] #about :is(h2,h3,a){color:var(--sk-accent-text)}
-:root[data-skin] #about .photo{border-color:var(--sk-accent)}
+:root[data-skin] :is(#repDlg,#lookDlg){background:linear-gradient(var(--sk-surface),var(--sk-surface)),var(--sk-bg);color:var(--sk-ink);border-radius:var(--sk-radius)}
+:root[data-skin] .about :is(h3,a){color:var(--sk-accent-text)}
 </style>
+<script src="app-header.js"></script>
 </head>
 <body>
-<header class="wrap">
-  <div class="mast">
-    <img class="lin" src="icons/lin.png" alt="Dr. Weiping Lin">
-    <div class="t"><h1>Lin's EDC Calculator</h1><p>Due dates, redating &amp; gestational age<span>ACOG-based · type a date or tap the calendar</span></p></div>
-    <div class="mast-btns">
-    <button class="ibtn" id="aboutBtn" aria-label="About and instructions" title="About and instructions"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
-    <button class="ibtn" id="lookBtn" aria-label="Look" title="Look"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-3.9-4-7.2-9-7.2z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>
-    </div>
+<app-header class="wrap" app-title="Lin's EDC Calculator" accent="EDC" home="./" text-key="edc-calc.text-size" share-url="https://edc.mededforge.org" contact="Wlin@holyname.org">
+  <button class="ibtn" id="lookBtn" aria-label="Look" title="Look"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-3.9-4-7.2-9-7.2z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>
+  <div slot="about" class="about">
+    <p>Due dates, redating &amp; gestational age. ACOG-based · type a date or tap the calendar.</p>
+    <p style="color:var(--muted)">Build <span id="verTxt"></span> · December 30, 2026</p>
+    <p>Holy Name Medical Center, OB/GYN</p>
+
+    <h3>How to use</h3>
+    <ol>
+      <li><strong>Pick a tab:</strong> By LMP, Reported EDC, Ultrasound, or IVF.</li>
+      <li><strong>Enter dates</strong> by typing (for example 6/8/2026, 06082026, or 6-8-26) or by tapping the calendar button beside the field.</li>
+      <li><strong>Add a sonogram</strong> in the By LMP tab (or add an LMP in the Ultrasound tab). Choose <em>Today</em> or <em>Another date</em>, then enter the GA in weeks and days or the CRL in mm.</li>
+      <li><strong>Read the advice:</strong> the app compares LMP and sonogram dating against the ACOG thresholds, tells you which EDC to use, and shows the <strong>Final EDC</strong> at the top.</li>
+      <li><strong>Use the extras:</strong> GA on any date, key prenatal dates for this pregnancy, and a one-tap line to copy into the chart.</li>
+      <li><strong>Export or email a report:</strong> choose <em>Detailed</em> (plain-language summary for the patient, with upcoming dates) or <em>Simple</em> (one line for the chart), then copy, download a PDF, print, or email it. On phones, Email attaches the PDF through the share sheet; on computers, the PDF downloads for you to attach.</li>
+    </ol>
+
+    <h3>How it calculates</h3>
+    <ul>
+      <li>EDC by LMP = LMP + 280 days, adjusted by (cycle length − 28).</li>
+      <li>EDC by sonogram = scan date + (280 − GA at scan). CRL converts to GA by the Robinson–Fleming formula.</li>
+      <li>IVF: EDC = transfer date + 266 − embryo age (days).</li>
+      <li>Redating thresholds, the suboptimal-dating rule, and IVF dating: American College of Obstetricians and Gynecologists. Methods for Estimating the Due Date. Committee Opinion No. 700, May 2017 (with AIUM and SMFM). Obstet Gynecol 2017;129(5):e150–e154. <a href="https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date" target="_blank" rel="noopener">acog.org</a></li>
+    </ul>
+
+    <h3>Install as an app</h3>
+    <p>Load this page once while online; afterwards it works offline and opens full-screen.</p>
+    <ol>
+      <li><strong>Chrome or Edge (Windows, Mac, Chromebook):</strong> click the install icon at the right end of the address bar, or open the browser menu and choose <em>Install app</em>.</li>
+      <li><strong>Android (Chrome):</strong> open the menu (⋮) and choose <em>Install app</em> or <em>Add to Home screen</em>.</li>
+      <li><strong>iPhone / iPad (Safari only):</strong> tap Share, then <em>Add to Home Screen</em>.</li>
+      <li><strong>Firefox:</strong> desktop Firefox does not install web apps; the calculator still runs normally in a tab.</li>
+    </ol>
+
+    <h3>Updates</h3>
+    <p>The app updates itself. When a new version is ready, a bar appears at the top; tap <strong>Reload</strong>. <button class="btn" id="updBtn" type="button" style="margin-left:4px;padding:5px 10px;font-size:.82rem">Check now</button></p>
+
+    <h3>Privacy</h3>
+    <p>Nothing you enter leaves this device. No patient identifiers are needed or stored.</p>
+
+    <h3>Rights and use</h3>
+    <p>© 2026 Weiping Lin, D.O., FACOG, FACOOG.</p>
+    <p>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share and adapt this calculator, including commercially, provided you credit Weiping Lin, D.O., link to the license, and note any changes. The artwork (icons, avatar, photo) is not covered by this license and remains reserved.</p>
+    <p>It supports, and does not replace, clinical judgment; confirm dating against the patient's record and your institution's protocols.</p>
+
+    <h3>Credits</h3>
+    <p>Developed with AI-assisted coding: Claude Opus 5 (Anthropic).</p>
   </div>
-</header>
+</app-header>
 
 <main class="wrap grid">
   <section class="card" aria-label="Inputs">
@@ -370,57 +393,6 @@ footer p{margin:4px 0}
   </div>
 </template>
 
-<dialog id="about" aria-labelledby="aboutTitle">
-  <div class="in">
-    <button class="close" id="aboutClose" aria-label="Close">×</button>
-    <h2 id="aboutTitle">Lin's EDC Calculator</h2>
-    <p style="color:var(--muted)">Build <span id="verTxt"></span> · September 10, 2026</p>
-    <div class="who"><img class="photo" src="icons/photo.png" alt="Photo of Dr. Weiping Lin"><p><strong>Weiping Lin, D.O., FACOG, FACOOG</strong><br>Holy Name Medical Center, OB/GYN<br><a href="mailto:Wlin@holyname.org">Wlin@holyname.org</a></p></div>
-
-    <h3>How to use</h3>
-    <ol>
-      <li><strong>Pick a tab:</strong> By LMP, Reported EDC, Ultrasound, or IVF.</li>
-      <li><strong>Enter dates</strong> by typing (for example 6/8/2026, 06082026, or 6-8-26) or by tapping the calendar button beside the field.</li>
-      <li><strong>Add a sonogram</strong> in the By LMP tab (or add an LMP in the Ultrasound tab). Choose <em>Today</em> or <em>Another date</em>, then enter the GA in weeks and days or the CRL in mm.</li>
-      <li><strong>Read the advice:</strong> the app compares LMP and sonogram dating against the ACOG thresholds, tells you which EDC to use, and shows the <strong>Final EDC</strong> at the top.</li>
-      <li><strong>Use the extras:</strong> GA on any date, key prenatal dates for this pregnancy, and a one-tap line to copy into the chart.</li>
-      <li><strong>Export or email a report:</strong> choose <em>Detailed</em> (plain-language summary for the patient, with upcoming dates) or <em>Simple</em> (one line for the chart), then copy, download a PDF, print, or email it. On phones, Email attaches the PDF through the share sheet; on computers, the PDF downloads for you to attach.</li>
-    </ol>
-
-    <h3>How it calculates</h3>
-    <ul>
-      <li>EDC by LMP = LMP + 280 days, adjusted by (cycle length − 28).</li>
-      <li>EDC by sonogram = scan date + (280 − GA at scan). CRL converts to GA by the Robinson–Fleming formula.</li>
-      <li>IVF: EDC = transfer date + 266 − embryo age (days).</li>
-      <li>Redating thresholds, the suboptimal-dating rule, and IVF dating: American College of Obstetricians and Gynecologists. Methods for Estimating the Due Date. Committee Opinion No. 700, May 2017 (with AIUM and SMFM). Obstet Gynecol 2017;129(5):e150–e154. <a href="https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date" target="_blank" rel="noopener">acog.org</a></li>
-    </ul>
-
-    <h3>Install as an app</h3>
-    <p>Load this page once while online; afterwards it works offline and opens full-screen.</p>
-    <ol>
-      <li><strong>Chrome or Edge (Windows, Mac, Chromebook):</strong> click the install icon at the right end of the address bar, or open the browser menu and choose <em>Install app</em>.</li>
-      <li><strong>Android (Chrome):</strong> open the menu (⋮) and choose <em>Install app</em> or <em>Add to Home screen</em>.</li>
-      <li><strong>iPhone / iPad (Safari only):</strong> tap Share, then <em>Add to Home Screen</em>.</li>
-      <li><strong>Firefox:</strong> desktop Firefox does not install web apps; the calculator still runs normally in a tab.</li>
-    </ol>
-    <p id="installRow" class="hidden"><button class="btn primary" id="installBtn" type="button">Install on this device</button></p>
-
-    <h3>Updates</h3>
-    <p>The app updates itself. When a new version is ready, a bar appears at the top; tap <strong>Reload</strong>. <button class="btn" id="updBtn" type="button" style="margin-left:4px;padding:5px 10px;font-size:.82rem">Check now</button></p>
-
-    <h3>Privacy</h3>
-    <p>Nothing you enter leaves this device. No patient identifiers are needed or stored.</p>
-
-    <h3>Rights and use</h3>
-    <p>© 2026 Weiping Lin, D.O., FACOG, FACOOG.</p>
-    <p>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share and adapt this calculator, including commercially, provided you credit Weiping Lin, D.O., link to the license, and note any changes. The artwork (icons, avatar, photo) is not covered by this license and remains reserved.</p>
-    <p>It supports, and does not replace, clinical judgment; confirm dating against the patient's record and your institution's protocols.</p>
-
-    <h3>Credits</h3>
-    <p>Developed with AI-assisted coding: Claude Opus 5 (Anthropic).</p>
-  </div>
-</dialog>
-
 <dialog id="lookDlg" aria-labelledby="lookTitle">
   <div class="lookdlg">
     <button class="close" id="lookClose" aria-label="Close">×</button>
@@ -515,7 +487,7 @@ const MILESTONES=[
 ];
 
 /* ============ Typed-or-calendar date fields ============ */
-const VERSION="v1.4.1";   // keep in step with VERSION in sw.js
+const VERSION="v1.4.2";   // keep in step with VERSION in sw.js
 function parseTyped(raw){
   const s=raw.trim(); if(!s) return "";
   let y,m,d,mt;
@@ -606,9 +578,9 @@ const usMain=makeUS($("usMain"));
 const usLmp=makeUS($("lmpUsSlot"));
 
 /* ============ Mode ============ */
-let mode="lmp", embryoAge=5;
+let mode="lmp", embryoAge=5, trail=null;
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{
-  mode=b.dataset.mode;
+  mode=b.dataset.mode; trail?.moved();
   document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
   document.querySelectorAll("[data-pane]").forEach(p=>p.classList.toggle("hidden",p.dataset.pane!==mode));
   calc();
@@ -940,7 +912,7 @@ function openReport(emailFocus){
   $("repTitle").textContent= emailFocus?"Email report":"Export report";
   $("repHint").textContent= canShareFile() ? "Email opens your phone's share sheet with the PDF attached; choose your mail app. No patient name is included."
     : "Email opens your mail app with the report in the message. Browsers can't attach files to a new email, so the PDF downloads at the same time for you to attach. No patient name is included.";
-  $("repDlg").showModal(); (emailFocus?$("rEmail"):$("rPdf")).focus();
+  $("repDlg").showModal(); trail.panel(); (emailFocus?$("rEmail"):$("rPdf")).focus();
 }
 function canShareFile(){ try{ return !!(navigator.canShare && navigator.canShare({files:[new File(["x"],"t.pdf",{type:"application/pdf"})]})); }catch{ return false; } }
 function downloadBlob(blob,name){ const u=URL.createObjectURL(blob), a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),2000); }
@@ -968,10 +940,8 @@ $("rEmail").onclick=async()=>{
 };
 
 /* ============ PWA: install + self-update ============ */
-let installEvt=null, swReg=null;
-window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); installEvt=e; $("installRow").classList.remove("hidden"); });
-window.addEventListener("appinstalled",()=>{ installEvt=null; $("installRow").classList.add("hidden"); toast("Installed"); });
-$("installBtn").onclick=async()=>{ if(!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt=null; $("installRow").classList.add("hidden"); };
+let swReg=null;
+window.addEventListener("appinstalled",()=>toast("Installed"));
 function showUpdateBar(worker){
   if($("updBar")) return;
   const bar=document.createElement("div"); bar.id="updBar"; bar.className="upd"; bar.setAttribute("role","status");
@@ -1001,7 +971,10 @@ $("updBtn").onclick=async()=>{
 /* boot */
 enhanceAll();
 $("verTxt").textContent=VERSION;
-$("aboutBtn").onclick=()=>$("about").showModal();
+/* Back: returns to the last tab, or closes the open window. Only the tab's name is kept in history. */
+const goTab=m=>document.querySelector(`.tabs [data-mode="${m}"]`).click();
+trail=AppBack.screens({at:()=>({mode}),go:to=>goTab(to.mode)});
+document.addEventListener("app-home",e=>{ e.preventDefault(); goTab("lmp"); scrollTo(0,0); });   // keeps what was entered
 /* Look: shared app-skins pack (skins/), saved on this device */
 function renderLooks(focusId){
   const box=$("looks"); if(!box||!window.AppSkins) return;
@@ -1016,11 +989,9 @@ function renderLooks(focusId){
   if(focusId!==undefined) box.querySelector(`[data-look="${focusId}"]`)?.focus();
 }
 renderLooks();
-$("lookBtn").onclick=()=>$("lookDlg").showModal();
+$("lookBtn").onclick=()=>{ $("lookDlg").showModal(); trail.panel(); };
 $("lookClose").onclick=()=>$("lookDlg").close();
 $("lookDlg").addEventListener("click",e=>{ if(e.target===$("lookDlg")) $("lookDlg").close(); });
-$("aboutClose").onclick=()=>$("about").close();
-$("about").addEventListener("click",e=>{ if(e.target===$("about")) $("about").close(); });
 calc();
 </script>
 </body>

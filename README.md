@@ -34,7 +34,8 @@ Installed copies check for updates on open and hourly, then show
 - `manifest.json` — name, icons, colors
 - `sw.js` — offline cache and self-update
 - `LICENSE.md` — license terms
-- `icons/` — app icon (all sizes), Dr. Lin avatar (header), and photo (About panel)
+- `icons/` — app icon (all sizes) and Dr. Lin avatar (printed report)
+- `app-header.js` — the shared header, copied unedited from the app-skins repository
 
 ## Source
 Redating thresholds and IVF dating: ACOG Committee Opinion No. 700, Methods for Estimating
